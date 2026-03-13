@@ -1,0 +1,178 @@
+/* Body and background */
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  min-height: 100vh;
+
+  /* Background image */
+  background: url('background.webp') no-repeat center center fixed;
+  background-size: cover;  /* cover whole screen */
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #fff; /* optional text color */
+}
+
+/* Remove any star animations if you had them */
+body::before,
+body::after {
+  display: none;
+}
+
+/* Other CSS remains unchanged */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 95%;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Typing Title */
+.main-title {
+  font-size: 28px;
+  color: #0b0807;
+  text-shadow: 0 0 8px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #fff;
+}
+
+/* Puzzle wrapper */
+.puzzle-wrapper {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+/* LEFT SIDE - Puzzle */
+.left {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  top: 50px;
+}
+#puzzle-title {
+  font-size: 36px;
+  font-family: 'Pacifico', cursive;
+  background: linear-gradient(90deg, #ff4d6d, #ffb347);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Puzzle container */
+.puzzle-container {
+  width: 300px;
+  height: 300px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-template-rows: repeat(3,1fr);
+  gap: 2px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(5px);
+}
+
+/* Puzzle pieces */
+.piece {
+  width: 100px;
+  height: 100px;
+  background-image: url("ourphoto.jpeg");
+  background-size: 300px 300px;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 5px;
+}
+
+.piece:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(0,0,0,0.5);
+}
+
+/* RIGHT SIDE - Cake animation */
+.right {
+  flex: 1;
+  min-width: 580px;
+  max-width: 160px;
+  text-align: center;
+  margin-bottom: 150px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  top: 20px; /* move container slightly upwards */
+}
+
+/* Target the image inside .right */
+/* Target the image inside .right (cake) */
+.right img {
+  width: 300px;       /* same as puzzle container width */
+  height: 300px;      /* maintain square shape */
+  max-width: 100%;    /* responsive fallback */
+  object-fit: cover;  /* ensures image scales nicely */
+  transition: transform 0.5s ease;
+  transform: translateY(-30px); /* move the image slightly upwards */
+}
+
+/* Message below the puzzle */
+#message {
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 32px;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+
+  text-align: center;
+  color: #ff4d6d;
+
+  letter-spacing: 1px;
+  z-index: 999;
+}
+
+/* Smooth bounce effect */
+@keyframes messageBounce {
+  0% { transform: translateX(-50%) translateY(20px) scale(0.9); }
+  50% { transform: translateX(-50%) translateY(-10px) scale(1.05); }
+  100% { transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* Subtle glow pulse effect */
+@keyframes messageGlow {
+  0% {
+    text-shadow: 0 0 6px #fff, 0 0 12px #ff4d6d, 0 0 18px #ffb347;
+  }
+  50% {
+    text-shadow: 0 0 12px #fff, 0 0 24px #ff4d6d, 0 0 36px #ffb347;
+  }
+  100% {
+    text-shadow: 0 0 6px #fff, 0 0 12px #ff4d6d, 0 0 18px #ffb347;
+  }
+}
+#puzzle-title {
+  font-size: 28px;
+  font-family: 'Pacifico', cursive;
+  color: #fff;
+  margin-bottom: 20px;
+  text-align: center;
+}

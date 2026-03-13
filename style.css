@@ -1,0 +1,142 @@
+/* Body and background */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fbc2eb,#f6d365);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* Main container */
+.container{
+  width:100%;
+  max-width:1300px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:60px;
+  box-sizing:border-box;
+}
+
+/* Left side */
+.left{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Right side */
+.right{
+  flex:1;
+  color:white;
+  max-width:550px;
+}
+
+/* Birthday text */
+.birthday-text{
+  font-family:'Anderson Signature',cursive;
+  font-size:80px;
+  letter-spacing:4px;
+  margin:10px 0;
+  color:#fff;
+  text-shadow:0 0 10px #fff,0 0 20px #ff4da6,0 0 30px #ff4da6;
+  animation:birthdayGlow 3s ease-in-out infinite;
+}
+
+@keyframes birthdayGlow{
+  0%{opacity:0.4; transform:scale(0.95);}
+  50%{opacity:1; transform:scale(1);}
+  100%{opacity:0.4; transform:scale(0.95);}
+}
+
+/* Message */
+.message{
+  font-size:18px;
+  line-height:1.6;
+  margin-top:10px;
+}
+
+/* Button */
+.button{
+  margin-top:35px;
+  padding:14px 40px;
+  font-size:18px;
+  background:white;
+  border:none;
+  border-radius:35px;
+  color:#c04b6c;
+  cursor:pointer;
+  transition:0.3s;
+}
+.button:hover{
+  transform:scale(1.1);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Minion */
+.minion{
+  width:600px;
+  animation:minionFloat 4s ease-in-out infinite;
+}
+@keyframes minionFloat{
+  0%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-25px) rotate(-3deg);}
+  100%{transform:translateY(0) rotate(0deg);}
+}
+
+/* CONFETTI CONTAINER */
+.confetti-container{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* INDIVIDUAL CONFETTI */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:12px;
+  background: red; /* overridden by JS */
+  border-radius:2px;
+  opacity:0.9;
+  animation-name:confettiFall;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg); opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+/* MOBILE RESPONSIVENESS */
+@media(max-width:900px){
+  .container{
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+  }
+  .birthday-text{
+    font-size:50px;
+    line-height:1.1;
+  }
+  .message{
+    font-size:16px;
+  }
+  .minion{
+    width:220px;
+    margin-bottom:30px;
+  }
+  .button{
+    padding:12px 30px;
+    font-size:16px;
+  }
+}

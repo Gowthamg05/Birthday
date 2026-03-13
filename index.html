@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Small Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+font-family:'Dancing Script', cursive;
+color:white;
+
+background-image:url("backgroundjpeg.avif");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+.intro{
+max-width:600px;
+padding:20px;
+}
+
+h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+p{
+font-size:24px;
+line-height:1.6;
+min-height:140px; /* prevents jumping while typing */
+}
+
+button{
+margin-top:30px;
+padding:12px 32px;
+border:none;
+border-radius:30px;
+
+font-size:18px;
+font-family:'Dancing Script', cursive;
+
+cursor:pointer;
+
+background:#d4af37;
+color:black;
+
+transition:0.3s;
+display:none; /* hide until typing finishes */
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:36px;
+}
+
+p{
+font-size:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="intro">
+
+<h1>Hello Birthday Girl❤️</h1>
+
+<p id="typingText"></p>
+
+<button id="startBtn" onclick="startJourney()">Start the Surprise 🎁</button>
+
+</div>
+
+<script>
+
+const message = `Before the birthday wishes begin,
+I made a small journey of memories for you.
+
+Some moments we shared,
+some memories that made me smile,
+and a few little surprises waiting for you.
+
+Click below and start the little story.`;
+
+let index = 0;
+const speed = 40;
+
+function typeText(){
+
+if(index < message.length){
+document.getElementById("typingText").innerHTML += message.charAt(index);
+index++;
+setTimeout(typeText, speed);
+}
+else{
+document.getElementById("startBtn").style.display = "inline-block";
+}
+
+}
+
+typeText();
+
+function startJourney(){
+window.location.href = "home.html";
+}
+
+</script>
+
+</body>
+</html>
